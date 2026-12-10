@@ -1,0 +1,628 @@
+---
+title: "Commute Time, Rent Burden, and Short Sleep Across U.S. ZIP Codes"
+author: "Neal Nie, Jeff Choi, Alex Kaelin"
+date: today
+format:
+  dashboard:
+    theme: default
+    embed-resources: true
+    scrolling: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Introduction {scrolling="true"}
+
+![](photo5.png){width=30%}
+
+Painstakingly long commute times, the onerous burden of rent, and the desperate and often unrealized need to get enough sleep are problems that plague many within all circles of our lives. The idea of a commuter accessible area to reside in is often on the top of peoples’ minds as they explore where they want to live. Through the relatively universal desire of commutability we found a fascinating cross road of variables to begin examining. The intersection of these variables through the lens of commutability bred a host of questions to which we chose three for closer scrutiny. 
+
+This interest in our questioning posed an important overarching question of inquiry, where do these patterns emerge and where do they break down. Do these trends fall apart right beyond our interpersonal relationships, or do they hold to the larger scales of American society at large. This is where we found the landscape of our work to lie in. With the landscape set and the intersection of variables of interest discovered we formed our three questions to investigate.
+
+::: {.card title="Three question"}
+Firstly: **Do ZCTAs with more very long commuters (60+ minutes) also have more adults who sleep less than 7 hours?** Secondly: **How do populations (zip code tabulation areas with 30,000 or more people)  with high rent burden (35% or more of total income) and poor sleep quantity (less than 7 hours) cluster geographically with respect to high commute time (greater than 30 min)?** And thirdly **Is short sleep more common in ZCTAs where more renter households spend at least 35% of their income on rent and utilities?**
+:::
+
+Respectively speaking, for the first question we are using firstly the U.S. Census Bureau's official website's American Community Survey (ACS) 2020–2024 5-year estimates, table B08303 found at this link here: <https://data.census.gov/table/ACSDT5Y2024.B08303?q=B08303&g=010XX00US$8600000>, as well as the data from the CDC's official website (CDC PLACES: ZCTA Data, 2025 release) found at this link here: <https://data.cdc.gov/500-Cities-Places/PLACES-ZCTA-Data-GIS-Friendly-Format-2025-release/kee5-23sr/about_data>. For the third question we are using the data from the ACS above, linked here: <https://data.census.gov/table/ACSDT5Y2024.B08303?q=B08303&g=010XX00US$8600000>, as well as a table of data from the U.S. Census Bureau's American Community Survey (ACS) 2020–2024 5-year estimates, which is about the gross rent as a percentage of household income in the past 12 months linked here: <https://data.census.gov/table/ACSDT5Y2024.B25070?q=B25070&g=010XX00US$8600000>. For the second question we used the three pieces of data that was mentioned above, linked here: <https://data.census.gov/table/ACSDT5Y2024.B08303?q=B08303&g=010XX00US$8600000>, here: <https://data.cdc.gov/500-Cities-Places/PLACES-ZCTA-Data-GIS-Friendly-Format-2025-release/kee5-23sr/about_data>, and here: <https://data.census.gov/table/ACSDT5Y2024.B25070?q=B25070&g=010XX00US$8600000> as well as latitude and longitude data by zip code tabulation area which can be found here: <https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html>.
+
+Our curiosity for the data began to be formalized after reading through the National Institute of Health’s publication on commute time and sleep quality. For us this data was not as eye opening as it was affirming in our first original mission which was to unravel the correlations between commute time and sleep related issues. Considering the prestige of the NIH as an institution as well as the findings of the study seemingly matching our original hypotheses, and intuition as a group, we saw this as the beginnings of a green light to fully dive into our research. The link to the study is here: <https://pmc.ncbi.nlm.nih.gov/articles/PMC9713913/>. From this study we began to question further, wandering into the realm of rent burden and how it's effects are felt with relation to commute time. 
+
+As a group we recognize that there are variables that may have substantial impacts on sleep duration beyond commute times. Certain variables may completely contradict our predicted relationship between sleep time, rent burden and commute time. With the knowledge of these variables looming over our findings, we are still hopeful that our research here will be of some profundity. Within the scope of our project we did not end up exploring these confounding factors to the extent that we wanted to, but we do recognize their existence and the troubles they could bring forth. In making our claims we try to give justice to this uncertainty in which we feel the ethical dilemmas presented by our analyses on the data were properly confronted and displayed in our study. 
+
+Looking beyond the curiosities of us as a group we think this data and our presentation and interpretation of this data could be helpful to people trying to find a means to better their life quality through more free time, less stress, and hopefully more sleep. We see our data presentation to be of use from the individual looking at our findings for personal reasons, to the city designer in the process of planning landscapes as a means of increasing the accessibility of the infrastructure they are designing. 
+
+
+# Data Context {scrolling="true"}
+
+## Row
+
+Data Set 1: Our first dataset is about travel time to work from the U.S. Census Bureau's official website's American Community Survey (ACS) 2020–2024 5-year estimates, table B08303: <https://data.census.gov/table/ACSDT5Y2024.B08303?q=B08303&g=010XX00US$8600000>. These data were collected by the U.S. Census Bureau via the American Community Survey, which is an ongoing national survey sent to a sample of addresses in every U.S. county. In our dataset, the values are the workers who are 16 and over and do not work from home, grouped by their one-way commute time into 12 groups, from less than 5 minutes to 90 minutes or more. The dataset has 33,772 ZCTAs in the 50 states, Washington, D.C. and Puerto Rico, and the responses were collected from 2020 to 2024. This source is quite reliable because it comes from a federal statistical agency, which publishes its methods and a margin of error for every estimate. The benefit of this sample is that it covers almost every ZCTA in the U.S. However, small ZCTAs might have large margins of error. For instance, the UW campus ZCTA 98195 has 648 workers with a margin of error of ±127. Also, the data excludes people who work from home, and the period 2020–2024 includes the COVID-19 pandemic.
+
+## Row
+
+Data Set 2: Our second dataset is from the CDC's official website (CDC PLACES: ZCTA Data, 2025 release): <https://data.cdc.gov/500-Cities-Places/PLACES-ZCTA-Data-GIS-Friendly-Format-2025-release/kee5-23sr/about_data>. This dataset is produced by the Centers for Disease Control and Prevention (CDC), Division of Population Health, with funding from the Robert Wood Johnson Foundation and the CDC Foundation, and it was published on December 4, 2025. The CDC combines responses from the Behavioral Risk Factor Surveillance System (BRFSS), which is a national health survey of adults, with Census population data and uses a statistical model to estimate each measure for every ZCTA. The measure that we use is "SLEEP_CrudePrev", which shows the percentage of adults who usually sleep less than 7 hours in a 24-hour period, and in the 2025 release it comes from the 2022 BRFSS data. The dataset has 32,520 ZCTAs in the 50 states and Washington, D.C., but not Puerto Rico. This can be reliable because the CDC is a federal public health agency under the U.S. Department of Health and Human Services (HHS), its methods are published and each estimate includes a 95% confidence interval. The benefit of this sample is that it gives a sleep estimate for almost every ZCTA, which a normal survey cannot do. However, the ZCTA values are model-based estimates rather than direct counts, so they are more useful for comparing patterns across areas than for describing any single ZCTA exactly.
+
+## Row 
+
+Data Set 3: Our third dataset is a table from the U.S. Census Bureau's American Community Survey (ACS) 2020–2024 5-year estimates, which is about the gross rent as a percentage of household income in the past 12 months: <https://data.census.gov/table/ACSDT5Y2024.B25070?q=B25070&g=010XX00US$8600000>. Same as our first dataset, it was collected by the U.S. Census Bureau through the ACS, which is an ongoing national survey that is sent to a sample of addresses in every county in the U.S. As it comes from the same source as our first dataset, we use it as supplementary data, and our two independent sources remain the Census Bureau and the CDC. In our dataset, the values count renter households in nine groups by how much of their income is spent on gross rent, which includes contract rent plus the estimated cost of utilities, from less than 10% to 50% or more, and also a "not computed" group for units where no rent is paid or households reported no income or a loss. The dataset has 33,772 ZCTAs in the 50 states, Washington, D.C. and Puerto Rico, and it counts about 45.4 million renter households in total. The benefit of this sample is that it measures housing costs for the same areas and years as our commute data. However, the data can only cover renters and not homeowners. Also, most students report little income, which might cause the student areas to look extremely cost-burdened. For instance, 57.9% of renters in the U District (98105) whose rent burden can be computed spend 35% or more of their income on rent.
+
+## Row
+
+Data Set 4: To show each ZCTA on our map, we also use the Gazetteer Files from the U.S. Census Bureau's official website: <https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html>. These files list geographic areas with their identifier codes, area measurements and representative latitude and longitude coordinates. The ZCTA file is based on 2020 Census blocks and covers the 50 states, Washington, D.C. and Puerto Rico. As the original file is separated by "|", we opened it in Google Sheets and saved the ZCTA, latitude and longitude as a CSV file, which has 33,791 ZCTAs. The benefit of this data is that it allows us to see where the patterns appear on a map. However, each ZCTA is only shown as one point, so for large rural ZCTAs the point might be far from where most people live. Also, the file does not include any population counts. 
+
+# Data Preparation {scrolling="true"}
+
+## Setup
+
+We use tidyverse for data wrangling, plotly to make our graphs interactive, and leaflet and leaflegend to draw our map. 
+
+```{r}
+#| title: "Loading Libraries"
+library("tidyverse")
+library("plotly")
+#install.packages('leaflet')
+library(leaflet)
+#install.packages('leaflegend')
+library(leaflegend)
+```
+
+We load our three main data sets, as well as a file with the latitude and longitude of each ZCTA. We use this information to place each ZCTA on our map.
+
+```{r}
+#| title: "Import Data"
+us_census_commute_data <-
+  read.csv("/home/jovyan/Shared/AG-6/Final_Proj_Personal/US_Census_Commute_Data.csv")
+cdc_data <-
+  read.csv("/home/jovyan/Shared/AG-6/Final_Proj_Personal/CDC_Data.csv")
+us_census_rent_burden_data <-
+  read.csv("/home/jovyan/Shared/AG-6/Final_Proj_Personal/US_Census_Rent_Burden_Data.csv")
+zip_code_lat_long <- read.csv("/home/jovyan/Shared/AG-6/Final_Proj_Personal/ZCTA_Lat_Long.csv")
+```
+
+
+## Cleaning Data Set 1  
+
+The Census file repeats its column labels in the first row, meaning that every column is loaded as text. We remove this row, extract the five-digit ZCTA from the NAME field so that it can be matched with the CDC data, and convert the commuting columns to numbers so that we can perform calculations with them.
+
+```{r}
+#| title: "Cleaning Data Set 1"
+us_census_commute_data_clean <-
+  us_census_commute_data |>
+  filter(GEO_ID != "Geography") |>
+  mutate(
+    ZCTA5 = as.integer(str_sub(NAME, 7, 11)),
+    zip_code_tabulation_area = ZCTA5,
+    commute_less_5 = as.integer(B08303_002E),
+    commute_between_5_9 = as.integer(B08303_003E),
+    commute_between_10_14 = as.integer(B08303_004E),
+    commute_between_15_19 = as.integer(B08303_005E),
+    commute_between_20_24 = as.integer(B08303_006E),
+    commute_between_25_29 = as.integer(B08303_007E),
+    commute_between_30_34 = as.integer(B08303_008E), 
+    commute_between_35_39 = as.integer(B08303_009E),
+    commute_between_40_44 = as.integer(B08303_010E),
+    commute_between_45_59 = as.integer(B08303_011E),
+    commute_between_60_89 = as.integer(B08303_012E),
+    commute_more_90 = as.integer(B08303_013E),
+  ) |>
+  select(
+    zip_code_tabulation_area,
+    commute_less_5,
+    commute_between_5_9,
+    commute_between_10_14,
+    commute_between_15_19,
+    commute_between_20_24,
+    commute_between_25_29,
+    commute_between_30_34, 
+    commute_between_35_39,
+    commute_between_40_44,
+    commute_between_45_59,
+    commute_between_60_89,
+    commute_more_90,
+  )
+
+glimpse(us_census_commute_data_clean)
+```
+
+## Cleaning Data Set 2
+
+We rename the ZCTA column so that it matches the Census data. The adult population column contains commas, such as "14,019". We remove the commas before converting the column to numbers.
+
+```{r}
+#| title: "Cleaning Data Set 2"
+cdc_data_clean <-
+  cdc_data |>
+  mutate(
+    zip_code_tabulation_area = ZCTA5,
+    total_population_adults = gsub(",", "", TotalPop18plus) |> as.integer(),
+    adults_poor_sleep_duration = SLEEP_CrudePrev
+  ) |>
+  select(
+    zip_code_tabulation_area,
+    total_population_adults,
+    adults_poor_sleep_duration
+  )
+```
+
+## Cleaning Data Set 3
+
+We clean the rent burden data the same way as the commute data, so the ZCTAs match and the nine rent-burden columns can be used in calculations.
+
+```{r}
+#| title: "Cleaning Data Set 3"
+us_census_rent_burden_data_clean <-
+  us_census_rent_burden_data |>
+  filter(GEO_ID != "Geography") |>
+  mutate(
+    ZCTA5 = as.integer(str_sub(NAME, 7, 11)),
+    zip_code_tabulation_area = ZCTA5,
+    rent_burden_less_10 = as.integer(B25070_002E),
+    rent_burden_10_149 = as.integer(B25070_003E),
+    rent_burden_15_199 = as.integer(B25070_004E),
+    rent_burden_20_249 = as.integer(B25070_005E),
+    rent_burden_25_299 = as.integer(B25070_006E),
+    rent_burden_30_349 = as.integer(B25070_007E),
+    rent_burden_35_399 = as.integer(B25070_008E),
+    rent_burden_40_499 = as.integer(B25070_009E),
+    rent_burden_more_50 = as.integer(B25070_010E)
+  ) |>
+  select(
+    zip_code_tabulation_area,
+    rent_burden_less_10,
+    rent_burden_10_149,
+    rent_burden_15_199,
+    rent_burden_20_249,
+    rent_burden_25_299,
+    rent_burden_30_349,
+    rent_burden_35_399,
+    rent_burden_40_499,
+    rent_burden_more_50
+  )
+
+glimpse(us_census_rent_burden_data_clean)
+```
+
+## Joining the data
+
+We join the three data sets by ZCTA so that each row describes one ZCTA. We use inner_join() so that we keep only ZCTAs found in all three data sets, which leaves 32,518 ZCTAs.
+
+```{r}
+#| title: "Joining the Data"
+joined_data_step1 <-
+  inner_join(us_census_commute_data_clean, cdc_data_clean, join_by(zip_code_tabulation_area)
+  )
+joined_data <-
+  inner_join(joined_data_step1, us_census_rent_burden_data_clean, join_by(zip_code_tabulation_area)
+  )
+glimpse(joined_data)
+```
+
+## Row
+
+For our map, we compare long commutes and rent burden with the number of adults in each ZCTA. These two new columns give the number of workers who commute 30 minutes or more, and the number of renter households that spend 35% or more of their income on rent, for every 100 adults.
+
+```{r}
+#| title: "Map Data Step 1: Values per 100 Adults"
+joined_data <-
+  joined_data|>
+  mutate(
+    rent_burden_equal_over_35_prop_pop = round((rent_burden_35_399 + rent_burden_40_499 + rent_burden_more_50) / total_population_adults * 100, 1),
+    commute_equal_over_30_prop_pop = round((commute_between_30_34 + commute_between_35_39 + commute_between_40_44 + commute_between_45_59 + commute_between_60_89 + commute_more_90) / total_population_adults * 100, 1)
+  )
+```
+
+Small ZCTAs have very uncertain estimates and would crowd the map, so we keep only ZCTAs with more than 30,000 adults. This leaves 2,160 ZCTAs.
+
+```{r}
+#| title: "Map Data Step 2: Keeping Highly Populated ZCTAs"
+joined_data_high_pop <-
+  joined_data |>
+  filter(total_population_adults > 30000)
+```
+
+## Row
+
+We divided the percentage of people who sleep for short periods, and the rent burden values, into five equal-width groups so that we could colour the points on our maps according to their level.
+
+```{r}
+#| title: "Map Data Step 3: Grouping Values for Map Colors"
+joined_data_high_pop <-
+  joined_data_high_pop |>
+  mutate(
+    sleep_factored = cut(adults_poor_sleep_duration, 5), # Was searching for a method to break continuous variable into factored groups like in A5 example, found cut() methods on this website here: https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/cut
+    rent_burden_35_factored = cut(rent_burden_equal_over_35_prop_pop, 5),
+    commute_30_factored = cut(commute_equal_over_30_prop_pop, 5)
+    )
+
+glimpse(joined_data_high_pop)
+```
+
+To place each ZCTA on our map, we add its latitude and longitude from the Gazetteer file. All 2,160 ZCTAs are matched.
+
+```{r}
+#| title: "Map Data Step 4: Adding Latitude and Longitude"
+joined_data_high_pop <-
+  inner_join(joined_data_high_pop, zip_code_lat_long, join_by(zip_code_tabulation_area))
+```
+
+
+# Q1: Do ZCTAs with more very long commuters (60+ minutes) also have more adults who sleep less than 7 hours?  {scrolling="true"}
+
+## Explaination
+
+I would like to focus on wonkers whose one-way commute time is 60 mins or above. As 60-89 mins and 90+ mins are the 2 longest groups in the Census table. It takes at least 2 hours for they to commute per day. As a result, if commuting is linked to short sleep, we could expect the link to be clearest for these workers. I compare the average short sleep percentage across groups of ZCTAs with different shares of long commuters. I also use a line graph as the groups are in order from fewest to most long commuters.
+
+## Row 1
+### Row 1 Column 1 {width=60%}
+```{r}
+#| title: "Calculating Percentages"
+zcta_data <-
+  joined_data |>
+  mutate(
+    total_workers = commute_less_5 + commute_between_5_9 + commute_between_10_14 +
+      commute_between_15_19 + commute_between_20_24 + 
+      commute_between_25_29 +
+      commute_between_30_34 + commute_between_35_39 + 
+      commute_between_40_44 +
+      commute_between_45_59 + commute_between_60_89 + 
+      commute_more_90,
+    long_commute_pct = (commute_between_30_34 + 
+                          commute_between_35_39 + commute_between_40_44 +
+      commute_between_45_59 + commute_between_60_89 + 
+      commute_more_90) / total_workers * 100,
+    computed_renters = rent_burden_less_10 + 
+      rent_burden_10_149 + 
+      rent_burden_15_199 +
+      rent_burden_20_249 + 
+      rent_burden_25_299 + 
+      rent_burden_30_349 +
+      rent_burden_35_399 + rent_burden_40_499 + 
+      rent_burden_more_50,
+    rent_burden_pct = (rent_burden_35_399 + 
+      rent_burden_40_499 + rent_burden_more_50) /
+      computed_renters * 100
+  )
+```
+
+### Row 1 Column 2 {width=40%}
+
+I divide the number of workers whose commuting time is 60 mins or above, so that ZCTAs of different sized can be compared. I only keep ZCTAs with least 1000 workers because the percentages for small areas will be very uncertain and this leaves 16995 ZCTAs.
+
+```{r}
+#| title: "Step 1: Calculating the Share of Very Long Commuters"
+vlong_data <-
+  zcta_data |>
+  filter(total_workers >= 1000) |>
+  mutate(
+    very_long_pct = (commute_between_60_89 + commute_more_90) / total_workers * 100
+  )
+```
+
+## Row {height="5%"}
+
+I found that there are half of the ZCTAs have fewer than 6.9% of workers whose commuting time is 60 mins or above and only around 6% of ZCTAs have 20% or above. As a result, I use groups that are 5% point wide and put everything at 20% or above into a group. Then I try to calculate the average short sleep percentage and the number of ZCTAs in each group.
+
+## Row 2
+
+### Row 2 Column 1
+
+```{r}
+#| title: "Step 2: Average Short Sleep in Each Group"
+vlong_summary <-
+  vlong_data |>
+  mutate(
+    very_long_group = cut(
+      very_long_pct,
+      breaks = c(0, 5, 10, 15, 20, 100),
+      labels = c("Under 5%", "5-10%", "10-15%", "15-20%", "20% or more"),
+      include.lowest = TRUE,
+      right = FALSE
+    )
+  ) |>
+  group_by(very_long_group) |>
+  summarize(
+    zcta_count = n(),
+    avg_short_sleep = round(mean(adults_poor_sleep_duration), 1)
+  )
+
+vlong_summary
+```
+
+### Row 2 Column 2
+```{r}
+#| title: "Short Sleep by Share of Very Long Commuters"
+vlong_plot <- ggplot(vlong_summary, aes(
+    x = very_long_group,
+    y = avg_short_sleep,
+    group = 1,
+    text = paste("ZCTAs:", zcta_count, "\nAverage % short sleep:", avg_short_sleep)
+  )) +
+  geom_line() +
+  geom_point(size = 3) +
+  scale_y_continuous(limits = c(30, 40)) +
+  labs(
+    title = "The relationship between long commuting times and sleep time.",
+    x = "% of workers who commute 60 mins or above",
+    y = "Average % of adults sleeping less than 7 hours"
+  )
+
+ggplotly(vlong_plot, tooltip = "text")
+```
+
+## Row 3
+
+### Row 3 Column 1
+
+A correlation coefficient measures how strongly two numeric variables move together in a straight-line pattern. It ranges from -1 to 1: values near 1 mean both variables rise together, values near -1 mean one rises as the other falls, and values near 0 mean there is little linear relationship. We calculate it for very long commutes (60+ minutes) and, for comparison, for all long commutes (30+ minutes).
+
+```{r}
+#| title: "Step 3: Correlation"
+vlong_data |>
+  summarize(
+    r_60_plus = cor(very_long_pct, adults_poor_sleep_duration),
+    r_30_plus = cor(long_commute_pct, adults_poor_sleep_duration),
+    avg_short_sleep_all = mean(adults_poor_sleep_duration)
+  )
+
+```
+
+### Row 3 Column 2
+
+To check whether the pattern can hold in the most extreme area, I sort the ZCTAs from the highest share of long commuters (60 mins or above) to the lowest and keep the top five
+
+```{r}
+#| title: "Step 4: ZCTAs with the Most Very Long Commuters"
+vlong_data |>
+  arrange(desc(very_long_pct)) |>
+  slice(1:5) |>
+  select(zip_code_tabulation_area, total_workers, very_long_pct, adults_poor_sleep_duration)
+```
+:::{.card title= "Summary"}
+According to my graph, I found that the average short sleep percentage increase in every step, from 35.4% in ZCTAs where fewer than 5% of workers commute 60 minutes or more to 37.1% in ZCTAs where 20% or more do and the correlation is about 0.12. This shows that there is still a weak relationship and it is stronger than the 0.09 I get when I count all commutes of 30 mins or more which shows that the long commutes (60 mins or above) are more closely tied to short sleep.
+
+However, the pattern does not hold everywhere. I also found the five ZCTAs with the long commuters (60 mins or above). On the one hand, in 11239 in Brooklyn, New York, 50.5% of workers commute 60 mins or above and 43.9% of adults sleep less than 7 hours. On the other hand, in 93222 in California. 53.4% of workers commute that long but only 33.1% of adults are short sleepers. which is below the 36.1% average across all 16995 ZCTAs. As a result, a high share of very long commuters does not always mean more short sleep, and other local factors probably matter as well.
+:::
+
+
+# Q2: How do populations with high rent burden (35% or more of total income) and poor sleep quantity (less than 7 hours) cluster geographically with respect to high commute time (greater than 30 min)? {scrolling="true"}
+
+## Big Picture Questions
+How do populations with high rent burden (35% or more of total income) and poor sleep quantity (less than 7 hours) cluster geographically with respect to high commute time (greater than 30 min)? We feel that a map based analysis answers this question quite clearly. The clustering of large populations with poor sleep quantity and large rent burden are, in our opinions effectively mapped, showing the positive correlation between high rent burden and large commute times, as well as the positive correlation between poor sleep quantity and large commute times. When looking at the map at first sight, without zooming in, the coloring and sizing of the data points on the map seem to clearly indicate the nature of the clustering with few apprehensions on our end. When there is some degree of uncertainty in this correlation, especially when there are regions of great point overlap usually occurring from a large density of dots, the nature of the leaflet mapping package as well as the sizes of the dots being set as relative sizes, not changing relative size with zooming, the uncertainty is somewhat alleviated. We feel that a concern that could occur when making this analysis is the lack of statistical calculation applied to the trends seen. These trends to our eyes seem to be pronounced enough to make meaningful claims, but the lack of a proper statistical analysis to have more objective backing does provide a slight discomforting feeling. Are our analysis on the data sets we pulled doing justice to the mission and narrative the original data set gatherers had in mind? Without a firm statistical analysis we are not sure this question can be answered with certainty. 
+
+## Row 1 
+### Row 1 Column 1 
+```{r}
+#| title: "People with Poor Sleep Seem to Cluster around People with Long Commutes"
+#| warning: false
+
+# #| echo: false
+# Making a color pallet for the circles in leaflet
+pal <- colorFactor("YlOrRd", joined_data_high_pop$sleep_factored) # Source for this formatting: https://rstudio.github.io/leaflet/articles/colors.html
+
+leaflet(data = joined_data_high_pop) |>
+  addProviderTiles("Esri.WorldStreetMap") |>
+  addCircleMarkers(
+    lat = ~lat,     
+    lng = ~long,
+    radius = ~(commute_equal_over_30_prop_pop/3),
+    # color = ~pal(sleep_factored),
+    stroke = FALSE,
+    fillColor = ~pal(sleep_factored),
+    fillOpacity = 1,
+    popup = ~paste0("ZCTA: ", zip_code_tabulation_area, "<br>",
+                    "Poor Sleep Perc: ", adults_poor_sleep_duration, "<br>",
+                    "Commute >= 30 min: ", commute_equal_over_30_prop_pop)
+  ) |>
+  addLegend(
+    map,
+    position = "bottomleft",
+    pal = pal,
+    values = ~sleep_factored,
+    title = "Poor Sleep %"
+  ) |>
+  addLegendSize(
+    map,
+    position = "bottomleft",
+    shape = "circle",
+    color = "gray",
+    fillColor = "gray",
+    values = ~(commute_equal_over_30_prop_pop),
+    title = "%Commute >= 30 min"
+  )
+```
+### Row 1 Column 2
+```{r}
+#| title: "People with Large Rent Burdens Seem to Cluster Around People with Long Commutes"
+#| warning: false
+
+# Making a color pallet for the circles in leaflet
+pal <- colorFactor("YlOrRd", joined_data_high_pop$rent_burden_35_factored) # Source for this formatting: https://rstudio.github.io/leaflet/articles/colors.html
+
+leaflet(data = joined_data_high_pop) |>
+  addProviderTiles("Esri.WorldStreetMap") |>
+  addCircleMarkers(
+    lat = ~lat,     
+    lng = ~long,
+    radius = ~(commute_equal_over_30_prop_pop/3), # found formatting for distinct classes online find link later
+    #color = ~pal(rent_burden_35_factored),
+    stroke = FALSE,
+    fillColor = ~pal(rent_burden_35_factored),
+    fillOpacity = 1,
+    popup = ~paste0("ZCTA: ", zip_code_tabulation_area, "<br>",
+                    "Rent Burden >= 35 perc: ", rent_burden_equal_over_35_prop_pop, "<br>",
+                    "Commute >= 30 min: ", commute_equal_over_30_prop_pop)
+  ) |>
+  addLegend( # found the resource for this here: https://www.rdocumentation.org/packages/leaflet/versions/2.2.2/topics/addLegend
+    map,
+    position = "bottomleft",
+    pal = pal,
+    values = ~rent_burden_35_factored,
+    title = "Rent Burden %"
+  ) |>
+  addLegendSize( # found resource here: https://roh.engineering/posts/2021/05/map-symbols-and-size-legends-for-leaflet/
+    map,
+    position = "bottomleft",
+    shape = "circle",
+    color = "gray",
+    fillColor = "gray",
+    values = ~(commute_equal_over_30_prop_pop),
+    title = "%Commute >= 30 min"
+  )
+```
+# Q3: Whether sleeping less than 7 hours is more common among adults in ZCTAs where a larger share of renter households spend at least 35% of their income on rent and utilities {scrolling="true"}
+
+## Row
+
+::: {.card title="What we compared"}
+**Is short sleep more common in ZCTAs where more renter households spend at least 35% of their income on rent and utilities?**
+
+I compared the share of renter households spending at least 35% of their income on rent and utilities with the estimated share of adults sleeping less than seven hours. I used percentages so that areas of different sizes could be compared. I kept areas with a usable value for both measures.
+:::
+
+```{r}
+#| title: "Preparing the data"
+q3_data <- zcta_data |>
+  filter(
+    computed_renters > 0,
+    is.finite(rent_burden_pct),
+    is.finite(adults_poor_sleep_duration)
+  )
+```
+
+## Row
+
+```{r}
+#| title: "Rent burden and short sleep"
+#| fig-alt: "Scatterplot of rent burden and short sleep percentages. Each point represents one ZCTA."
+ggplot(q3_data, aes(x = rent_burden_pct, y = adults_poor_sleep_duration)) +
+  geom_point(color = "#246D9D", alpha = 0.18, size = 0.8) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "#B94C2B") +
+  labs(
+    x = "Renter households spending 35% or more on rent and utilities (%)",
+    y = "Adults sleeping less than 7 hours (%)",
+    caption = "Each dot is one ZCTA. Sources: U.S. Census ACS and CDC PLACES."
+  )
+```
+
+## Row
+
+::: {.card title="What we found"}
+I used Pearson's correlation to summarize the direction and strength of the trend in the scatterplot.
+
+```{r}
+q3_result <- q3_data |>
+  summarize(
+    zctas = n(),
+    r = cor(rent_burden_pct, adults_poor_sleep_duration)
+  )
+```
+
+Across `r format(q3_result$zctas,big.mark=",")` ZCTAs, the correlation was `r round(q3_result$r, 3)`. These are area-level estimates, so we cannot tell whether the adults getting less sleep lived in the households with higher rent burdens.
+:::
+
+# Coding Notes / CodeNotebook {scrolling="true"}
+
+::: {.card title="some writing at the end of this section that lists all tools (R functions and syntax or Quarto formalism) that you used in your analysis and report that were not covered in class"}
+
+ggplotly(tooltip = “text”) # tooltip command was found on google when we searched the problem it came up in the google ai auto show immediately when searched “can we change what we show when we hover in our ggplotly function” Then, we checked the ggplotly documentation to see how the tooltip argument works: <https://search.r-project.org/CRAN/refmans/plotly/html/ggplotly.html>
+
+gsub(“,”, ““, TotalPop18plus) |> as.integer(), # gsub() function referenced from website here: <https://r-statistics.co/base-gsub-in-R.html> to remove commmas from variable
+
+cut(adults_poor_sleep_duration, 5) # Was searching for a method to break continuous variable into factored groups like in A5 example, found cut() methods on this website here: <https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/cut>
+
+scale_color_brewer(palette = “YlOrRd”, direction = 1) + # This is a tool for adding color was included in previous parts of our assignment potentially not in final product # We found this coloring method on this link here: <https://ggplot2.tidyverse.org/reference/scale_brewer.html>
+
+colorFactor("YlOrRd", joined_data_high_pop$sleep_factored) # We found this coloring method for making colors for circles in leaflet, source for this formatting:<https://rstudio.github.io/leaflet/articles/colors.html>
+
+addLegend() This tool adds a legend for the color of the dots in the leaflet map based on sleep and rent burden data # found the resource for this here: <https://www.rdocumentation.org/packages/leaflet/versions/2.2.2/topics/addLegend>
+
+addLegendSize() # This tool adds a legend for the size of the dots in the leaflet map commute data # found resource here: <https://roh.engineering/posts/2021/05/map-symbols-and-size-legends-for-leaflet/>
+
+str_sub(NAME, 7, 11): The NAME column looks like "ZCTA5 98105", so we used str_sub() to take out only the five-digit ZCTA and match it with the CDC data. In class we only learned str_detect() and str_count(), which cannot cut out part of a text. We learned it here: <https://stringr.tidyverse.org/reference/str_sub.html>
+
+group = 1: The x-axis of the Q1 graph is groups, so ggplot does not draw a line between the points. group = 1 tells ggplot that all the points are one line. We did not learn this in class. We learned it here: <https://ggplot2.tidyverse.org/reference/aes_group_order.html>
+
+is.finite(): We used it to keep only rows where the percentages are real numbers, not NaN or Inf, so that cor() does not give NA. We did not learn a way to check for these values in class. We learned it here: <https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/is.finite>
+
+format(big.mark = ","): We used it to add commas to big numbers in our text, such as 29,795. We did not learn this in class. We learned it here: <https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/format>
+
+geom_smooth(method = "lm", se = FALSE): There are almost 30,000 points in the Q3 scatterplot, so the trend is hard to see. method = "lm" draws a straight trend line and se = FALSE hides the gray band. We did not learn these settings in class. We learned it here: <https://ggplot2.tidyverse.org/reference/geom_smooth.html>
+
+alpha: Many points in the Q3 scatterplot overlap, so we used alpha to make them see-through. Areas with many points look darker. We did not learn this in class. We learned it here: <https://ggplot2.tidyverse.org/reference/aes_colour_fill_alpha.html>
+
+addProviderTiles("Esri.WorldStreetMap"): In class we used addTiles() for the background map. addProviderTiles() lets us use a different background map. We learned it here: <https://rstudio.github.io/leaflet/articles/basemaps.html>
+
+scrolling: true and {scrolling="true"}: Without them, Quarto squeezes all the cards on a page into one screen, so long text and code are hard to read. We did not learn this in class. We learned it here: <https://quarto.org/docs/dashboards/layout.html>
+
+The width and height settings, such as {width=60%} and {height="5%"}: The assignment asks us to change how much space a row or column takes up, but this was not in the lecture slides. We learned it here: <https://quarto.org/docs/dashboards/layout.html>
+
+The card with a title, {.card title="..."}: #| title only works for code chunks, but every card needs a title. This lets us give a title to a card with only text. We did not learn this in class. We learned it here: <https://quarto.org/docs/dashboards/layout.html>
+
+The image layout, {layout-ncol=2} and {width=30%}: We used them to put two map screenshots side by side and make the images smaller. We did not learn this in class. We learned it here: <https://quarto.org/docs/authoring/figures.html>
+
+Inline R code: In Q3, we put R code inside a sentence, so that the number of ZCTAs and the correlation come straight from our results. We did not learn this in class. We learned it here: <https://quarto.org/docs/computations/inline-code.html>
+:::
+
+::: {.card title="CodeBook Referencing including Metadata"}
+
+Here is the link to information on the meaning of the variable names for the cdc data: https://data.cdc.gov/500-Cities-Places/PLACES-ZCTA-Data-GIS-Friendly-Format-2025-release/kee5-23sr/about_data. The information is at the bottom of the page. For the us census commute data there is a codebook in the form of a .csv file that was included in the metadata on the data we used. I have linked this below here:
+
+```{r}
+us_census_commute_meta_data <-
+  read.csv("/home/jovyan/Shared/AG-6/Final_Proj_Personal/US_Census_Commute_MetaData.csv")
+```
+
+or the us census rent burden data there is also a codebook in the form of a .csv file that was included in the metadata on the data we used. I have linked this below here:
+
+```{r}
+us_census_rent_burden_meta_data <-
+  read.csv("/home/jovyan/Shared/AG-6/Final_Proj_Personal/US_Census_Rent_Burden_MetaData.csv")
+```
+
+:::
+
+
+# Conclusion {scrolling="true"}
+
+::: {.card title="3 major takeaways from the project"}
+(Neal)First and foremost, we found that areas with a higher percentage of very long commuters also have a slightly higher percentage of short sleepers. As shown on page Q1, the proportion of adults sleeping less than seven hours increases at every stage, from 35.4% in ZCTAs where fewer than 5% of workers commute for 60 minutes or more, to 37.1% in ZCTAs where 20% or more do so. However, the correlation is only about 0.12, meaning the relationship is weak and some extreme areas do not follow the pattern. For example, in the 93222 area of California, 53.4% of workers commute for 60 minutes or more, yet only 33.1% of adults are short sleepers.
+
+(Alex)Moreover, through our visual search into spatial clustering of sleep quantity, rent burden, and commute times of high population zip code tabulation areas, we were able to see patterns going from the national scale, dwindling down to below the city scale. Here follows a few snapshots of the visualizations, first comparing commute time and poor sleep quantity, followed by commute time and rent burden.
+
+![](photo1.png){width=30%}
+
+![](photo2.png){width=30%}
+
+
+This is comparing the nation wide clustering to within the city of New York, a somewhat random place of interest within our group. Through our examination of nationwide trends we saw somewhat clear indications of size and darkening of color, demonstrating to us a positive correlation between the variables representing size of dot and darkness of dot. Then when further dug into, at the inter city level we saw this trend continue. This is just one example of many explored regions of the United States where this radius to darkness correlation holds. 
+
+::: {layout-ncol=2}
+![](photo3.png){width=15%}
+
+![](photo4.png){width=15%}
+:::
+
+
+Now looking between rent burden and commute time, the national level trends seemed to fall apart. This is where questions of doubt in our initial predictions started to creep in. But following further examination into the clustered regions the large overlapping of dots deeply muddied what we felt was the message being displayed by the visual data. When zoomed into the inter city level, especially in regions with intense clustering we found the trends held in the earlier example were similarly expressed. That the variables shown through radius and darkness of color were again seemingly positive in correlation.
+
+(Jeff)Furthermore, For Q3, we looked at whether short sleep was more common in areas where a larger share of renters spent at least 35% of their income on rent and utilities. Both percentages describe whole areas, so we can only compare patterns across areas.
+
+
+All in all, our three questions all give a similar result and answer to our big picture question that long commutes and high rent burden are both linked to slightly more short sleep, but the relationship is not that strong. In Q1, the correlation between long commutes (60 mins or above) and short sleep was about 0.12, and in Q3, the correlation between rent burden and short sleep was about 0.10 across 29795 ZCTAs. The map in our Q2 showed that areas with poor sleep tend to cluster with areas with long commutes, both across the country and within cities such as New York. However, the link between rent burden and long commutes fell apart at the national level, only appearing when we zoomed into some cities. Consequently, commuting and rent burden appear to account for only a small proportion of why people sleep less, with clearer patterns emerging in certain places than in others.
+:::
+
+::: {.card title="Are we overestimating something, underestimating something, or making an unbiased estimate of something based on the sample and measurements"}
+On the one hand, we think our analysis actually underestimates how strongly commuting and rent burden are linked to sleep. Our sleep data counts all adults but it only counts workers and long commuters (60 mins or above) are usually a small part of each ZCTA. For instance, if 10% of adults in a ZCTA were very long commuters and they were 10 percentage points more likely to sleep less than seven hours, the short-sleep rate of the whole ZCTA would only rise by about 1 percentage points. The CDC also uses a statistical model that considers age, sex, race, education, and county-level poverty, but not commute time or rent, to estimate sleep. Consequently, local differences in sleep arising from commuting may be smoothed out.
+
+On the other hand, our analysis may overestimate how much commuting and rent themselves cause short sleep. Areas with long commutes or high rent burdens may also differ in terms of income, age and education, and these factors can affect sleep as well. Since the CDC sleep estimates are partly based on these factors, part of the link we found may come from who lives in each area rather than from commuting or rent. Also, student areas look extremely rent-burdened because many students report little income, so our rent burden measure may overstate financial stress there. Finally, our results mostly describe larger ZCTAs, because Q1 keeps only 16,995 of the 32,518 ZCTAs and our maps keep only the 2,160 ZCTAs with more than 30,000 adults. 
+:::
+
+::: {.card title="Future Directions"}
+In the future, we would like to look more at confounding factors that could be either affecting our findings. Through our research prior to delving into the data there seemed to be a more established link into the intersections of variables we were searching for, we did again see noticeable trends to the point where we felt it was a good idea to speak to them with some definitiveness, but looking into the confounding variables with more rigor would be a nice complement to our findings here. Some of these variables include city infrastructure, naturally occurring geographic components, and sociological components within certain communities. As a result, we could better explain why and how these factors shape the patterns we found.  
+
+More specifically speaking we would like to find great interest in potentially looking deeper than the zip code tabulation area level into our own communities and conducting surveys, creating more personal data to work with and try to explain. The personability of the data could also be pushed further in terms of what we define as commute time. 
+
+We are currently looking at commute time in a very general sense, in terms of total commute time solely for adults. But what about people aged 16 and over who work and commute? What about factors that may change the nature of a 60-minute bus ride, for example, where people can work or relax, as opposed to 60 minutes of bumper-to-bumper traffic on the southbound I-405 between Bellevue and Renton? These are the kinds of questions we are interested in exploring as a group. 
+:::
